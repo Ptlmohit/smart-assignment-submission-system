@@ -80,6 +80,7 @@ $logs_result = mysqli_query($conn, $logs_query);
             <a href="manage-users.php" class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-50 rounded-xl font-medium transition group"><i data-lucide="users" class="w-5 h-5"></i> User Management</a>
             <div class="pt-8 pb-4 px-4 text-[10px] font-bold text-slate-400 uppercase tracking-widest">Configurations</div>
             <a href="system-logs.php" class="active-link flex items-center gap-3 px-4 py-3 rounded-xl font-semibold transition group"><i data-lucide="activity" class="w-5 h-5"></i> Activity Logs</a>
+        <a href="admin-profile.php" class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-50 rounded-xl font-medium transition group"><i data-lucide="user-cog" class="w-5 h-5"></i> My Profile</a>
         </div>
     </aside>
 

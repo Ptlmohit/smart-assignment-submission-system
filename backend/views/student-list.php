@@ -134,7 +134,7 @@ $result = mysqli_query($conn, $query);
                                     <a href="student-report.php?id=<?php echo $row['id']; ?>" class="p-2 bg-slate-50 text-slate-400 rounded-xl hover:text-indigo-600 transition" title="View Progress">
                                         <i data-lucide="trending-up" class="w-4 h-4"></i>
                                     </a>
-                                    <a href="mailto:<?php echo $row['email']; ?>" class="p-2 bg-slate-50 text-slate-400 rounded-xl hover:text-rose-600 transition" title="Message Student">
+                                    <a href="mailto:<?php echo htmlspecialchars($row['email']); ?>" class="p-2 bg-slate-50 text-slate-400 rounded-xl hover:text-rose-600 transition" title="Message Student">
                                         <i data-lucide="message-square" class="w-4 h-4"></i>
                                     </a>
                                 </div>

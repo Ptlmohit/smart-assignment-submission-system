@@ -5,9 +5,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SASS | Smart Assignment Submission System</title>
+  <meta name="description" content="SASS is a web platform where students submit assignments and teachers create, review and grade them.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%93%3C/text%3E%3C/svg%3E">
 
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
   <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
@@ -18,6 +20,7 @@
 
     .glass {
       background: rgba(255, 255, 255, 0.8);
+      -webkit-backdrop-filter: blur(10px);
       backdrop-filter: blur(10px);
     }
 
@@ -60,9 +63,25 @@
         </li>
       </ul>
 
-      <button class="lg:hidden" onclick="toggleMobileMenu()">
+      <button id="mobileMenuBtn" class="lg:hidden p-1" onclick="toggleMobileMenu()" aria-label="Open menu"
+        aria-expanded="false" aria-controls="mobileMenu">
         <i data-lucide="menu" class="w-8 h-8"></i>
       </button>
+    </div>
+
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-slate-200 bg-white/95 px-6 pb-6">
+      <ul class="flex flex-col font-medium">
+        <li><a href="#home" class="block py-3 hover:text-blue-600" onclick="closeMobileMenu()">Home</a></li>
+        <li><a href="#features" class="block py-3 hover:text-blue-600" onclick="closeMobileMenu()">Features</a></li>
+        <li><a href="#process" class="block py-3 hover:text-blue-600" onclick="closeMobileMenu()">How it Works</a></li>
+        <li><a href="#about" class="block py-3 hover:text-blue-600" onclick="closeMobileMenu()">About</a></li>
+      </ul>
+      <div class="flex gap-3 mt-2">
+        <button onclick="closeMobileMenu(); openSidebar('login')"
+          class="flex-1 text-blue-600 px-4 py-3 rounded-full border border-blue-600">Login</button>
+        <button onclick="closeMobileMenu(); openSidebar('signup')"
+          class="flex-1 bg-blue-600 text-white px-4 py-3 rounded-full shadow-lg shadow-blue-200">Get Started</button>
+      </div>
     </div>
   </nav>
 
@@ -162,8 +181,8 @@
         </div>
         <div class="relative" data-aos="fade-left">
           <div class="bg-blue-600/20 absolute inset-0 blur-3xl"></div>
-          <img src="../frontend/assets/images/process1.jpg"
-            alt="Dashboard" class="rounded-2xl shadow-2xl relative z-10 hover:scale-120">
+          <img src="assets/images/process1.jpg" alt="SASS dashboard preview"
+            class="rounded-2xl shadow-2xl relative z-10 transition-transform duration-300 hover:scale-105" loading="lazy">
         </div>
       </div>
     </div>
@@ -177,10 +196,8 @@
         
         <div class="relative" data-aos="fade-right">
           <div class="grid grid-cols-2 gap-4">
-            <img src="../frontend/assets/images/about1.jpg"
-                 alt="Team working" class="rounded-2xl shadow-lg mt-10">
-            <img src="../frontend/assets/images/about2.jpg" 
-                 alt="Students" class="rounded-2xl shadow-lg">
+            <img src="assets/images/about1.jpg" alt="Team working" class="rounded-2xl shadow-lg mt-10" loading="lazy">
+            <img src="assets/images/about2.jpg" alt="Students" class="rounded-2xl shadow-lg" loading="lazy">
           </div>
           <div class="absolute -bottom-6 -right-6 bg-blue-600 text-white p-8 rounded-2xl shadow-xl hidden md:block">
             <div class="text-4xl font-bold">100%</div>
@@ -264,9 +281,8 @@
       <div class="text-2xl font-bold text-blue-600 mb-4">SASS</div>
       <p class="text-slate-500 mb-8">Empowering education through technology.</p>
       <div class="flex justify-center gap-6 mb-8 text-slate-400">
-        <a href="#" class="hover:text-blue-600"><i data-lucide="twitter"></i></a>
-        <a href="#" class="hover:text-blue-600"><i data-lucide="github"></i></a>
-        <a href="#" class="hover:text-blue-600"><i data-lucide="linkedin"></i></a>
+        <a href="https://github.com/Ptlmohit/smart-assignment-submission-system" target="_blank" rel="noopener noreferrer"
+          class="hover:text-blue-600" aria-label="SASS on GitHub"><i data-lucide="github"></i></a>
       </div>
       <div class="text-sm text-slate-400">© 2026 Smart Assignment Submission System. All rights reserved.</div>
     </div>
@@ -274,9 +290,9 @@
 
   <div id="overlay" class="fixed inset-0 hidden bg-slate-900/60 backdrop-blur-sm z-[60]" onclick="closeSidebar()"></div>
 
-  <div id="sidebar"
+  <div id="sidebar" role="dialog" aria-modal="true" aria-label="Account"
     class="fixed top-0 right-0 w-full sm:w-[450px] h-full bg-white shadow-2xl p-8 transform translate-x-full z-[70] overflow-y-auto">
-    <button onclick="closeSidebar()" class="absolute top-6 right-6 p-2 hover:bg-slate-100 rounded-full transition">
+    <button onclick="closeSidebar()" aria-label="Close" class="absolute top-6 right-6 p-2 hover:bg-slate-100 rounded-full transition">
       <i data-lucide="x" class="w-6 h-6"></i>
     </button>
     <div id="sidebarContent" class="mt-12"></div>
@@ -284,86 +300,161 @@
 
   <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
   <script>
+    // Where the PHP backend lives. Defaults to the XAMPP layout (frontend/ and backend/ side by side).
+    // If the backend is hosted elsewhere, set window.SASS_API_BASE = "https://your-php-host/backend" before this script.
+    const API_BASE = (window.SASS_API_BASE || "../backend").replace(/\/$/, "");
 
-    AOS.init({ duration: 800, once: true });
-    lucide.createIcons();
+    // Never let a failed CDN script hide the page.
+    if (window.AOS) {
+      AOS.init({ duration: 800, once: true });
+    } else {
+      document.querySelectorAll("[data-aos]").forEach(el => el.removeAttribute("data-aos"));
+    }
+    const refreshIcons = () => { if (window.lucide) lucide.createIcons(); };
+    refreshIcons();
 
-    const sidebar = document.getElementById('sidebar');
-    const overlay = document.getElementById('overlay');
-    const content = document.getElementById('sidebarContent');
+    const sidebar = document.getElementById("sidebar");
+    const overlay = document.getElementById("overlay");
+    const content = document.getElementById("sidebarContent");
+    const mobileMenu = document.getElementById("mobileMenu");
+    const mobileMenuBtn = document.getElementById("mobileMenuBtn");
 
+    const inputCls = "w-full border border-slate-200 p-3 rounded-xl outline-none focus:ring-2 focus:ring-blue-500";
+    const btnCls = "w-full bg-blue-600 text-white py-4 rounded-xl font-bold hover:bg-blue-700 transition shadow-lg shadow-blue-100 mt-4 disabled:opacity-60 disabled:cursor-not-allowed";
+
+    /* ---------- mobile menu ---------- */
+    function setMobileMenu(open) {
+      mobileMenu.classList.toggle("hidden", !open);
+      mobileMenuBtn.setAttribute("aria-expanded", String(open));
+      mobileMenuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    }
+    function toggleMobileMenu() { setMobileMenu(mobileMenu.classList.contains("hidden")); }
+    function closeMobileMenu() { setMobileMenu(false); }
+
+    /* ---------- sidebar ---------- */
     function openSidebar(type) {
-      overlay.classList.remove('hidden');
-      sidebar.classList.remove('translate-x-full');
+      overlay.classList.remove("hidden");
+      sidebar.classList.remove("translate-x-full");
+      document.body.style.overflow = "hidden";
 
-      if (type === 'login') {
+      if (type === "login") {
         content.innerHTML = `
-                    <h2 class="text-3xl font-bold mb-2">Welcome Back</h2>
-                    <p class="text-slate-500 mb-8">Please enter your details to login.</p>
-                    <div class="space-y-4">
-                        <div>
-                            <label class="block text-sm font-medium mb-1">Select Role</label>
-                            <select id="role" class="w-full border border-slate-200 p-3 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none">
-                                <option value="student">Student</option>
-                                <option value="teacher">Teacher</option>
-                                <option value="admin">Admin</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="block text-sm font-medium mb-1">Email</label>
-                            <input id="email" type="email" class="w-full border border-slate-200 p-3 rounded-xl outline-none focus:ring-2 focus:ring-blue-500" placeholder="name@university.edu">
-                        </div>
-                        <div>
-                            <label class="block text-sm font-medium mb-1">Password</label>
-                            <input id="password" type="password" class="w-full border border-slate-200 p-3 rounded-xl outline-none focus:ring-2 focus:ring-blue-500" placeholder="••••••••">
-                        </div>
-                        <button onclick="loginUser()" class="w-full bg-blue-600 text-white py-4 rounded-xl font-bold hover:bg-blue-700 transition shadow-lg shadow-blue-100 mt-4">
-                            Login
-                        </button>
-                        <p class="text-center text-sm text-slate-500 mt-6">Don't have an account? <a href="#" onclick="openSidebar('signup')" class="text-blue-600 font-semibold">Sign up</a></p>
-                    </div>
-                `;
+          <h2 class="text-3xl font-bold mb-2">Welcome Back</h2>
+          <p class="text-slate-500 mb-8">Please enter your details to login.</p>
+          <div class="space-y-4">
+            <div>
+              <label for="role" class="block text-sm font-medium mb-1">Select Role</label>
+              <select id="role" class="${inputCls}">
+                <option value="student">Student</option>
+                <option value="teacher">Teacher</option>
+                <option value="admin">Admin</option>
+              </select>
+            </div>
+            <div>
+              <label for="email" class="block text-sm font-medium mb-1">Email</label>
+              <input id="email" type="email" autocomplete="username" class="${inputCls}" placeholder="name@university.edu">
+            </div>
+            <div>
+              <label for="password" class="block text-sm font-medium mb-1">Password</label>
+              <input id="password" type="password" autocomplete="current-password" class="${inputCls}" placeholder="••••••••">
+            </div>
+            <p id="formMsg" role="alert" class="hidden text-sm rounded-xl p-3"></p>
+            <button id="submitBtn" type="button" onclick="loginUser()" class="${btnCls}">Login</button>
+            <p class="text-center text-sm text-slate-500 mt-6">Don't have an account?
+              <button type="button" onclick="openSidebar('signup')" class="text-blue-600 font-semibold">Sign up</button></p>
+          </div>`;
       } else {
         content.innerHTML = `
-                    <h2 class="text-3xl font-bold mb-2">Create Account</h2>
-                    <p class="text-slate-500 mb-8">Join the academic revolution today.</p>
-                    <div class="space-y-4">
-                        <select id="regRole" class="w-full border border-slate-200 p-3 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none">
-                            <option value="">Select Role</option>
-                            <option value="student">Student</option>
-                            <option value="teacher">Teacher</option>
-                            <option value="admin">Admin</option>
-                            
-                        </select>
-                        <input id="regName" class="w-full border border-slate-200 p-3 rounded-xl outline-none focus:ring-2 focus:ring-blue-500" placeholder="Full Name">
-                        <input id="regEmail" class="w-full border border-slate-200 p-3 rounded-xl outline-none focus:ring-2 focus:ring-blue-500" placeholder="Email Address">
-                        <input id="regPass" type="password" class="w-full border border-slate-200 p-3 rounded-xl outline-none focus:ring-2 focus:ring-blue-500" placeholder="Create Password">
-                        <button onclick="registerUser()" class="w-full bg-blue-600 text-white py-4 rounded-xl font-bold hover:bg-blue-700 transition shadow-lg shadow-blue-100 mt-4">
-                            Sign Up
-                        </button>
-                        <p class="text-center text-sm text-slate-500 mt-6">Already have an account? <a href="#" onclick="openSidebar('login')" class="text-blue-600 font-semibold">Login here</a></p>
-
-                    </div>
-                `;
+          <h2 class="text-3xl font-bold mb-2">Create Account</h2>
+          <p class="text-slate-500 mb-8">Join the academic revolution today.</p>
+          <div class="space-y-4">
+            <div>
+              <label for="regRole" class="block text-sm font-medium mb-1">I am a</label>
+              <select id="regRole" class="${inputCls}">
+                <option value="">Select Role</option>
+                <option value="student">Student</option>
+                <option value="teacher">Teacher</option>
+              </select>
+            </div>
+            <input id="regName" type="text" autocomplete="name" aria-label="Full name" class="${inputCls}" placeholder="Full Name">
+            <input id="regEmail" type="email" autocomplete="email" aria-label="Email address" class="${inputCls}" placeholder="Email Address">
+            <div>
+              <input id="regPass" type="password" autocomplete="new-password" aria-label="Password" class="${inputCls}" placeholder="Create Password">
+              <p class="text-xs text-slate-400 mt-1 pl-1">At least 8 characters, with one uppercase letter and one number.</p>
+            </div>
+            <p id="formMsg" role="alert" class="hidden text-sm rounded-xl p-3"></p>
+            <button id="submitBtn" type="button" onclick="registerUser()" class="${btnCls}">Sign Up</button>
+            <p class="text-center text-sm text-slate-500 mt-6">Already have an account?
+              <button type="button" onclick="openSidebar('login')" class="text-blue-600 font-semibold">Login here</button></p>
+          </div>`;
       }
+      const first = content.querySelector("input, select");
+      if (first) first.focus();
     }
 
     function closeSidebar() {
-      overlay.classList.add('hidden');
-      sidebar.classList.add('translate-x-full');
+      overlay.classList.add("hidden");
+      sidebar.classList.add("translate-x-full");
+      document.body.style.overflow = "";
     }
 
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") { closeSidebar(); closeMobileMenu(); }
+      // Enter submits the open form
+      if (e.key === "Enter" && !sidebar.classList.contains("translate-x-full") && e.target.matches("input")) {
+        e.preventDefault();
+        const btn = document.getElementById("submitBtn");
+        if (btn && !btn.disabled) btn.click();
+      }
+    });
+
+    /* ---------- helpers ---------- */
+    function showMsg(text, ok) {
+      const box = document.getElementById("formMsg");
+      if (!box) return;
+      box.textContent = text;
+      box.className = "text-sm rounded-xl p-3 " + (ok ? "bg-green-50 text-green-700" : "bg-red-50 text-red-700");
+    }
+
+    function setBusy(busy, label) {
+      const btn = document.getElementById("submitBtn");
+      if (!btn) return;
+      btn.disabled = busy;
+      if (label) btn.textContent = label;
+    }
+
+    // POST to the PHP backend. Returns the trimmed response text, or throws a friendly Error.
+    async function postToBackend(path, formData) {
+      let response;
+      try {
+        response = await fetch(`${API_BASE}/${path}`, { method: "POST", body: formData, credentials: "include" });
+      } catch (err) {
+        throw new Error("Could not reach the server. Check your internet connection and try again.");
+      }
+      const text = (await response.text()).trim();
+      const looksLikeHtml = /^<(!doctype|html|\?php)/i.test(text);
+      if (!response.ok || looksLikeHtml || text === "") {
+        throw new Error("The backend is not available on this site. SASS needs a PHP + MySQL server (for example XAMPP) " +
+          "to log in or sign up. Static hosts such as Netlify can only show this landing page.");
+      }
+      return text;
+    }
+
+    const PASSWORD_RULE = /^(?=.*[A-Z])(?=.*\d).{8,}$/;
+    const EMAIL_RULE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    /* ---------- signup / login ---------- */
     async function registerUser() {
-      const name = document.getElementById("regName").value;
-      const email = document.getElementById("regEmail").value;
+      const name = document.getElementById("regName").value.trim();
+      const email = document.getElementById("regEmail").value.trim();
       const password = document.getElementById("regPass").value;
       const role = document.getElementById("regRole").value;
 
-      if (!name || !email || !password || !role) {
-        alert("Please fill all fields");
-        return;
+      if (!name || !email || !password || !role) return showMsg("Please fill all fields.", false);
+      if (!EMAIL_RULE.test(email)) return showMsg("Please enter a valid email address.", false);
+      if (!PASSWORD_RULE.test(password)) {
+        return showMsg("Password must be at least 8 characters long and include one uppercase letter and one number.", false);
       }
-
 
       const formData = new FormData();
       formData.append("name", name);
@@ -371,73 +462,49 @@
       formData.append("password", password);
       formData.append("role", role);
 
+      setBusy(true, "Creating account…");
       try {
-        const response = await fetch("../backend/auth/signup.php", {
-          method: "POST",
-          body: formData
-        });
-
-        const result = await response.text();
-
-        if (result.trim() === "Signup successful") {
-          alert("Registration Successful! You can now login.");
-          openSidebar('login');
+        const result = await postToBackend("auth/signup.php", formData);
+        if (result === "Signup successful") {
+          openSidebar("login");
+          showMsg("Registration successful! You can now log in.", true);
         } else {
-          alert(result);
+          showMsg(result, false);
         }
       } catch (error) {
-        console.error("Error:", error);
-        alert("An error occurred. Check console.");
+        showMsg(error.message, false);
+      } finally {
+        setBusy(false, "Sign Up");
       }
     }
-
-    document.querySelector('form').addEventListener('submit', function(e) {
-    const password = document.querySelector('input[name="password"]').value;
-    
-    const passwordRegex = /^(?=.*[A-Z])(?=.*\d).{8,}$/;
-
-    if (!passwordRegex.test(password)) {
-        e.preventDefault(); 
-        alert("Password must be at least 8 characters long, include one uppercase letter, and one number.");
-    }
-});
 
     async function loginUser() {
       const role = document.getElementById("role").value;
-      const email = document.getElementById("email").value;
+      const email = document.getElementById("email").value.trim();
       const password = document.getElementById("password").value;
 
-      if (!role || !email || !password) {
-        alert("Please fill all fields");
-        return;
-      }
+      if (!role || !email || !password) return showMsg("Please fill all fields.", false);
 
       const formData = new FormData();
       formData.append("role", role);
       formData.append("email", email);
       formData.append("password", password);
 
+      setBusy(true, "Signing in…");
       try {
-        const response = await fetch("../backend/auth/login.php", {
-          method: "POST",
-          body: formData
-        });
-
-        const result = await response.text();
-
-        if (result.trim() === "success") {
-          alert("Login Successfully")
-          if (role === "student") window.location.href = "../backend/views/student-dashboard.php";
-          else if (role === "teacher") window.location.href = "../backend/views/teacher-dashboard.php";
-          else if (role === "admin") window.location.href = "../backend/views/admin-dashboard.php";
-        } else {
-          alert(result);
+        const result = await postToBackend("auth/login.php", formData);
+        if (result === "success") {
+          showMsg("Login successful. Redirecting…", true);
+          const dest = { student: "student-dashboard.php", teacher: "teacher-dashboard.php", admin: "admin-dashboard.php" }[role];
+          window.location.href = `${API_BASE}/views/${dest}`;
+          return;
         }
+        showMsg(result, false);
       } catch (error) {
-        console.error("Error:", error);
+        showMsg(error.message, false);
       }
+      setBusy(false, "Login");
     }
-
   </script>
 </body>
 

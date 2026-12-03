@@ -14,7 +14,7 @@ if (!isset($_GET['id'])) {
     exit();
 }
 
-$id = mysqli_real_escape_string($conn, $_GET['id']);
+$id = (int) $_GET['id'];
 $query = "SELECT * FROM assignments WHERE id = ? AND teacher_id = ?";
 $stmt = mysqli_prepare($conn, $query);
 mysqli_stmt_bind_param($stmt, "ii", $id, $teacher_id);
@@ -29,10 +29,10 @@ if (!$asg) {
 // 3. Handle Update Request
 $message = "";
 if (isset($_POST['update_btn'])) {
-    $title = mysqli_real_escape_string($conn, $_POST['title']);
-    $subject = mysqli_real_escape_string($conn, $_POST['subject']);
-    $due_date = mysqli_real_escape_string($conn, $_POST['due_date']);
-    $description = mysqli_real_escape_string($conn, $_POST['description']);
+    $title = trim($_POST['title']);
+    $subject = trim($_POST['subject']);
+    $due_date = trim($_POST['due_date']);
+    $description = trim($_POST['description']);
 
     $update_query = "UPDATE assignments SET title = ?, subject = ?, due_date = ?, description = ? WHERE id = ? AND teacher_id = ?";
     $update_stmt = mysqli_prepare($conn, $update_query);

@@ -7,7 +7,7 @@ if (!isset($_SESSION['user_id']) || $_SESSION['user_role'] !== 'teacher') {
     exit();
 }
 
-$submission_id = $_GET['id'] ?? null;
+$submission_id = (int) ($_GET['id'] ?? 0);
 if (!$submission_id) { header("Location: manage-assignments.php"); exit(); }
 
 
@@ -17,6 +17,7 @@ $current_res = mysqli_query($conn, "SELECT s.*, u.name as student_name, a.title 
     JOIN assignments a ON s.assignment_id = a.id 
     WHERE s.id = '$submission_id'");
 $current_sub = mysqli_fetch_assoc($current_res);
+if (!$current_sub) { header("Location: manage-assignments.php"); exit(); }
 $assignment_id = $current_sub['assignment_id'];
 $textA = isset($current_sub['submission_text']) ? $current_sub['submission_text'] : ""; 
 
@@ -62,7 +63,7 @@ while ($row = mysqli_fetch_assoc($others)) {
     <div class="flex justify-between items-end mb-8">
         <div>
             <h2 class="text-3xl font-extrabold text-slate-800 tracking-tight">Similarity Analysis</h2>
-            <p class="text-slate-500">Comparing <b><?php echo $current_sub['student_name']; ?></b> against peer submissions.</p>
+            <p class="text-slate-500">Comparing <b><?php echo htmlspecialchars($current_sub['student_name']); ?></b> against peer submissions.</p>
         </div>
         <div class="text-right">
             <span class="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Highest Match Found</span>
@@ -78,7 +79,7 @@ while ($row = mysqli_fetch_assoc($others)) {
         <div class="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm">
             <div class="flex items-center gap-2 mb-6">
                 <div class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-600 flex items-center justify-center font-bold">A</div>
-                <h3 class="font-bold text-slate-800"><?php echo $current_sub['student_name']; ?></h3>
+                <h3 class="font-bold text-slate-800"><?php echo htmlspecialchars($current_sub['student_name']); ?></h3>
             </div>
             <div class="bg-slate-50 p-6 rounded-2xl text-sm leading-relaxed text-slate-600 h-[400px] overflow-y-auto border border-slate-100">
                 <?php echo nl2br(htmlspecialchars($textA)); ?>

@@ -9,12 +9,12 @@ if (!isset($_SESSION['user_id']) || $_SESSION['user_role'] !== 'student') {
 
 $current_time = date("Y-m-d H:i:s");
 
-$id = $_GET['id'] ?? null;
+$id = isset($_GET['id']) ? (int) $_GET['id'] : 0;
 if ($id) {
-    $res = mysqli_query($conn, "SELECT due_date FROM assignments WHERE id = '$id'");
+    $res = mysqli_query($conn, "SELECT due_date FROM assignments WHERE id = $id");
     $asg = mysqli_fetch_assoc($res);
     
-    if (strtotime($asg['due_date']) < time()) {
+    if ($asg && strtotime($asg['due_date'] . ' 23:59:59') < time()) {
         echo "<script>alert('Deadline passed! You cannot submit this assignment.'); window.location.href='student-dashboard.php';</script>";
         exit();
     }
@@ -22,7 +22,7 @@ if ($id) {
 
 $user_id = $_SESSION['user_id'];
 $user_name = $_SESSION['user_name'];
-$assignment_id = isset($_GET['id']) ? mysqli_real_escape_string($conn, $_GET['id']) : '';
+$assignment_id = $id;
 $query = "SELECT * FROM assignments WHERE id = '$assignment_id'";
 $result = mysqli_query($conn, $query);
 $assign_details = mysqli_fetch_assoc($result);
@@ -106,22 +106,20 @@ $assign_details = mysqli_fetch_assoc($result);
         <div class="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm">
             <form action="../api/upload_logic.php" method="POST" enctype="multipart/form-data" class="space-y-6">
                 
-                <input type="hidden" name="assignment_id" value="<?php echo $assignment_id; ?>">
-
                 <div class="space-y-2">
                     <label class="text-sm font-bold text-slate-700 flex items-center gap-2">
                         <i data-lucide="list-checks" class="w-4 h-4 text-blue-600"></i>
                         Target Assignment
                     </label>
-                    <select name="assignment_id_fallback" 
+                    <select name="assignment_id" 
                             class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl outline-none focus:ring-2 focus:ring-blue-500 transition text-sm appearance-none" 
-                            <?php echo $assignment_id ? 'disabled' : 'required'; ?>>
+                            required>
                         <option value="">-- Choose an assignment --</option>
                         <?php
-                        $list = mysqli_query($conn, "SELECT id, title FROM assignments WHERE student_id = $user_id AND status = 'Pending'");
+                        $list = mysqli_query($conn, "SELECT a.id, a.title FROM assignments a WHERE a.due_date >= CURDATE() AND NOT EXISTS (SELECT 1 FROM submissions s WHERE s.assignment_id = a.id AND s.student_id = " . (int) $user_id . ") ORDER BY a.due_date ASC");
                         while($row = mysqli_fetch_assoc($list)) {
                             $selected = ($row['id'] == $assignment_id) ? 'selected' : '';
-                            echo "<option value='{$row['id']}' $selected>{$row['title']}</option>";
+                            echo "<option value='" . (int) $row['id'] . "' $selected>" . htmlspecialchars($row['title']) . "</option>";
                         }
                         ?>
                     </select>
@@ -136,13 +134,13 @@ $assign_details = mysqli_fetch_assoc($result);
                         Document Upload
                     </label>
                     <div class="upload-area relative border-2 border-dashed border-slate-200 p-12 text-center rounded-3xl transition duration-300">
-                        <input type="file" name="submission_file" id="file" class="hidden" required onchange="updateFileName()">
+                        <input type="file" name="submission_file" id="file" accept=".pdf,.docx" class="hidden" required onchange="updateFileName()">
                         <label for="file" class="cursor-pointer group">
                             <div class="bg-blue-50 w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition duration-300">
                                 <i data-lucide="cloud-upload" class="text-blue-600 w-8 h-8"></i>
                             </div>
                             <p id="file-label-text" class="text-blue-600 font-bold group-hover:underline">Click to browse or drag and drop</p>
-                            <p class="text-xs text-slate-400 mt-2 font-medium">Supported: PDF, DOCX, ZIP (Max 5MB)</p>
+                            <p class="text-xs text-slate-400 mt-2 font-medium">Supported: PDF or DOCX with typed text (Max 5MB). Your file is checked against the assignment and other students' work.</p>
                         </label>
                     </div>
                     <div id="file-preview" class="hidden flex items-center gap-3 p-3 bg-emerald-50 border border-emerald-100 rounded-2xl">

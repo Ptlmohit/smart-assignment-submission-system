@@ -23,9 +23,9 @@ if (!$user) {
 // 3. Handle Form Submission
 $message = "";
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $name = mysqli_real_escape_string($conn, $_POST['name']);
-    $email = mysqli_real_escape_string($conn, $_POST['email']);
-    $role = mysqli_real_escape_string($conn, $_POST['role']);
+    $name = trim($_POST['name']);
+    $email = trim($_POST['email']);
+    $role = in_array($_POST['role'] ?? '', ['student', 'teacher', 'admin'], true) ? $_POST['role'] : $user['role'];
 
     $update = "UPDATE users SET name = ?, email = ?, role = ? WHERE id = ?";
     $stmt = mysqli_prepare($conn, $update);

@@ -16,10 +16,11 @@ $query = "SELECT a.*, u.name as student_name, u.email as student_email
           WHERE 1=1";
 
 if ($status_filter !== 'All Status') {
-    $query .= " AND a.status = '$status_filter'";
+    $query .= " AND a.status = '" . mysqli_real_escape_string($conn, $status_filter) . "'";
 }
 if (!empty($search)) {
-    $query .= " AND (a.title LIKE '%$search%' OR u.name LIKE '%$search%')";
+    $like = mysqli_real_escape_string($conn, $search);
+    $query .= " AND (a.title LIKE '%$like%' OR u.name LIKE '%$like%')";
 }
 
 $query .= " ORDER BY a.due_date DESC";
@@ -96,7 +97,7 @@ $result = mysqli_query($conn, $query);
                                 $statusColor = $row['status'] == 'Submitted' ? 'bg-green-100 text-green-700' : 'bg-yellow-100 text-yellow-700';
                             ?>
                             <span class="<?php echo $statusColor; ?> px-2 py-1 rounded text-xs font-bold uppercase">
-                                <?php echo $row['status']; ?>
+                                <?php echo htmlspecialchars($row['status']); ?>
                             </span>
                         </td>
                         <td class="p-4">

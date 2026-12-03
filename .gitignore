@@ -1,0 +1,15 @@
+# Dependencies
+/vendor/
+
+# Environment variables
+.env
+.env.*
+
+# Uploaded user files
+/backend/uploads/*
+!/backend/uploads/.htaccess
+
+# Temporary files
+*.log
+.DS_Store
+Thumbs.db

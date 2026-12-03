@@ -1,0 +1,11 @@
+# Netlify only hosts the static landing page (frontend/).
+# The PHP + MySQL backend (login, signup, dashboards) must run on a PHP host such as XAMPP.
+[build]
+  publish = "frontend"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"

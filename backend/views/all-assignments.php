@@ -95,7 +95,7 @@ $result = mysqli_query($conn, $query);
                             </td>
                             <td class="px-6 py-5 text-right">
                                 <span class="px-3 py-1 rounded-full text-[10px] font-black uppercase border <?php echo $row['status'] == 'Pending' ? 'bg-amber-50 text-amber-600 border-amber-100' : 'bg-emerald-50 text-emerald-600 border-emerald-100'; ?>">
-                                    <?php echo $row['status']; ?>
+                                    <?php echo htmlspecialchars($row['status']); ?>
                                 </span>
                             </td>
                         </tr>

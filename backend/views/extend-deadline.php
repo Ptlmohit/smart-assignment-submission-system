@@ -7,11 +7,11 @@ if (!isset($_SESSION['user_id']) || $_SESSION['user_role'] === 'student') {
     exit();
 }
 
-$assign_id = $_GET['id'] ?? null;
+$assign_id = (int) ($_GET['id'] ?? 0);
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_date'])) {
     $new_date = $_POST['new_due_date'];
-    $id = $_POST['assign_id'];
+    $id = (int) ($_POST['assign_id'] ?? 0);
 
     $query = "UPDATE assignments SET due_date = ? WHERE id = ?";
     $stmt = mysqli_prepare($conn, $query);

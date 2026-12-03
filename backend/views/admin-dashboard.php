@@ -62,6 +62,7 @@ $recent_users = mysqli_query($conn, "SELECT name, email, role, id FROM users ORD
         <a href="all-assignments.php" class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-50 rounded-xl font-medium transition group"><i data-lucide="file-text" class="w-5 h-5"></i> Global Assignments</a>
         <div class="pt-8 pb-4 px-4 text-[10px] font-bold text-slate-400 uppercase tracking-widest">Configurations</div>
         <a href="system-logs.php" class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-50 rounded-xl font-medium transition group"><i data-lucide="activity" class="w-5 h-5"></i> Activity Logs</a>
+        <a href="admin-profile.php" class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-50 rounded-xl font-medium transition group"><i data-lucide="user-cog" class="w-5 h-5"></i> My Profile</a>
     </div>
 </aside>
 
@@ -130,7 +131,7 @@ $recent_users = mysqli_query($conn, "SELECT name, email, role, id FROM users ORD
                         </td>
                         <td class="px-6 py-5">
                             <span class="px-3 py-1 rounded-full text-[10px] font-black uppercase border <?php echo $user['role'] == 'admin' ? 'bg-rose-50 text-rose-600 border-rose-100' : ($user['role'] == 'teacher' ? 'bg-indigo-50 text-indigo-600 border-indigo-100' : 'bg-blue-50 text-blue-600 border-blue-100'); ?>">
-                                <?php echo $user['role']; ?>
+                                <?php echo htmlspecialchars($user['role']); ?>
                             </span>
                         </td>
                         <td class="px-6 py-5 text-sm text-slate-500"><?php echo htmlspecialchars($user['email']); ?></td>

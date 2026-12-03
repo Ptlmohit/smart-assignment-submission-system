@@ -35,8 +35,8 @@ if (isset($_GET['delete_id'])) {
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_role'])) {
-    $target_id = mysqli_real_escape_string($conn, $_POST['user_id']);
-    $new_role = mysqli_real_escape_string($conn, $_POST['role']);
+    $target_id = (int) $_POST['user_id'];
+    $new_role = in_array($_POST['role'] ?? '', ['student', 'teacher', 'admin'], true) ? $_POST['role'] : 'student';
 
     $update_query = "UPDATE users SET role = ? WHERE id = ?";
     $stmt = mysqli_prepare($conn, $update_query);
@@ -159,7 +159,7 @@ $users_result = mysqli_query($conn, "SELECT id, name, email, role FROM users ORD
                                 <td class="px-6 py-5 text-sm text-slate-500"><?php echo htmlspecialchars($user['email']); ?></td>
                                 <td class="px-6 py-5">
                                     <span class="px-3 py-1 rounded-full text-[10px] font-black uppercase border <?php echo $user['role'] == 'admin' ? 'bg-rose-50 text-rose-600 border-rose-100' : ($user['role'] == 'teacher' ? 'bg-indigo-50 text-indigo-600 border-indigo-100' : 'bg-blue-50 text-blue-600 border-blue-100'); ?>">
-                                        <?php echo $user['role']; ?>
+                                        <?php echo htmlspecialchars($user['role']); ?>
                                     </span>
                                 </td>
                                 <td class="px-6 py-5 text-right">

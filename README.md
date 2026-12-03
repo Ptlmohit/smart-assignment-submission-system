@@ -104,6 +104,45 @@ C:\xampp\htdocs\smart-assignment-submission-system
 ```
 http://localhost/smart-assignment-submission-system/
 ```
+## 👤 Creating the first admin account
+
+Public sign-up only creates **student** and **teacher** accounts. Create an admin from the command line
+(XAMPP ships a `php` executable in `C:\xampp\php`):
+
+```bash
+php database/create-admin.php "Your Name" admin@example.com "StrongPass1"
+```
+
+## 🛡️ Upload checks (subject match + copy detection)
+
+When a student uploads a PDF or DOCX, SASS checks that:
+
+1. the **same file** has not already been submitted by another student for that assignment,
+2. the document has **readable text** and mentions the assignment's **title and subject** (at least half of the key words), and
+3. the text is **not a copy** of another student's submission (60% or more identical 5-word phrases).
+
+Blocked attempts are written to **Activity Logs** (`UPLOAD_BLOCKED`). Accepted text is stored so the **Copy Checker** page can use it.
+
+Setup:
+- Run `database/migration_upload_checks.sql` once in phpMyAdmin (new installs already get the columns from `sass_db.sql`).
+- DOCX files work out of the box. For reliable **PDF** reading, install the parser once: install Composer, then run
+  `composer require smalot/pdfparser` in the project folder. Without it only simple PDFs can be read.
+- Thresholds and allowed file types are constants at the top of `backend/api/content_checks.php`.
+
+## 🌐 Hosting notes
+
+- **Netlify (or any static host) can only serve the landing page** in `frontend/`. Login, sign-up and all
+  dashboards need PHP + MySQL, so they will not work there. The `netlify.toml` in this repo publishes the
+  `frontend` folder.
+- To run everything, host the project on a PHP server (XAMPP locally, or any PHP + MySQL host). On a real
+  server set the database details with the environment variables `SASS_DB_HOST`, `SASS_DB_USER`,
+  `SASS_DB_PASS` and `SASS_DB_NAME` instead of editing `backend/config/db.php`.
+- If the PHP backend lives on a different domain than the landing page, add
+  `<script>window.SASS_API_BASE = "https://your-php-host/backend";</script>` before the main script in
+  `frontend/index.html` (and enable CORS/cookies on that host).
+- Uploads are limited to 5 MB. XAMPP's default `upload_max_filesize` is 2 MB, so raise `upload_max_filesize`
+  and `post_max_size` in `php.ini` if students need to upload larger files.
+
 ## 🔮 Future Enhancements
 
 - Email Notifications

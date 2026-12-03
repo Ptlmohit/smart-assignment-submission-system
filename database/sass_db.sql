@@ -67,6 +67,8 @@ CREATE TABLE `submissions` (
   `assignment_id` int(11) NOT NULL,
   `student_id` int(11) NOT NULL,
   `file_path` varchar(255) NOT NULL,
+  `file_hash` char(64) DEFAULT NULL,
+  `submission_text` mediumtext DEFAULT NULL,
   `marks` int(11) DEFAULT NULL,
   `feedback` text DEFAULT NULL,
   `submitted_at` timestamp NOT NULL DEFAULT current_timestamp(),
@@ -128,7 +130,8 @@ ALTER TABLE `subjects`
 ALTER TABLE `submissions`
   ADD PRIMARY KEY (`id`),
   ADD KEY `assignment_id` (`assignment_id`),
-  ADD KEY `student_id` (`student_id`);
+  ADD KEY `student_id` (`student_id`),
+  ADD KEY `idx_assignment_hash` (`assignment_id`,`file_hash`);
 
 --
 -- Indexes for table `system_logs`

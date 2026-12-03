@@ -4,18 +4,11 @@ include "../config/db.php";
 
 
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $teacher_id = $_POST['teacher_id'];
-    $title = mysqli_real_escape_string($conn, $_POST['title']);
-    $subject = mysqli_real_escape_string($conn, $_POST['subject']);
-    $due_date = $_POST['due_date'];
-
-    $query = "INSERT INTO assignments (teacher_id, title, subject, due_date, status) VALUES (?, ?, ?, ?, 'Pending')";
-    $stmt = mysqli_prepare($conn, $query);
-    mysqli_stmt_bind_param($stmt, "isss", $teacher_id, $title, $subject, $due_date);
-
-    
+if (!isset($_SESSION['user_id']) || ($_SESSION['user_role'] ?? '') !== 'teacher') {
+    header("Location: ../../frontend/index.html");
+    exit();
 }
+$teacher_id = (int) $_SESSION['user_id'];
 ?>
 
 <!DOCTYPE html>

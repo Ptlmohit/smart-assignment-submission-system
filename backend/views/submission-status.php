@@ -7,7 +7,7 @@ if (!isset($_SESSION['user_id']) || $_SESSION['user_role'] !== 'teacher') {
     exit();
 }
 
-$assignment_id = $_GET['id'] ?? null;
+$assignment_id = (int) ($_GET['id'] ?? 0);
 
 $asg_res = mysqli_query($conn, "SELECT title, subject, due_date FROM assignments WHERE id = '$assignment_id'");
 $asg = mysqli_fetch_assoc($asg_res);
@@ -129,7 +129,7 @@ $result = mysqli_query($conn, $query);
                                 <td class="px-6 py-5">
                                     <span class="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest 
                                 <?php echo $row['status'] == 'Submitted' ? 'bg-emerald-100 text-emerald-600' : 'bg-amber-100 text-amber-600'; ?>">
-                                        <?php echo $row['status']; ?>
+                                        <?php echo htmlspecialchars($row['status']); ?>
                                     </span>
                                 </td>
                                 <td class="px-6 py-5 text-sm font-semibold text-slate-500">
@@ -142,7 +142,7 @@ $result = mysqli_query($conn, $query);
                                             title="Check for Copies">
                                             <i data-lucide="copy-check" class="w-4 h-4"></i>
                                         </a>
-                                        <a href="../../uploads/<?php echo $row['file_path']; ?>" target="_blank" class="text-indigo-600 hover:text-indigo-800 font-bold text-xs underline decoration-2">View File</a>
+                                        <a href="../uploads/<?php echo htmlspecialchars(basename($row['file_path'])); ?>" target="_blank" class="text-indigo-600 hover:text-indigo-800 font-bold text-xs underline decoration-2">View File</a>
                                     <?php else: ?>
                                         <span class="text-slate-300 text-xs italic">No file</span>
                                     <?php endif; ?>

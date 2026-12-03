@@ -163,7 +163,7 @@ $result = mysqli_stmt_get_result($stmt);
                                     </td>
                                     <td class="px-6 py-5 text-right">
                                         <div class="flex justify-end gap-2">
-                                            <a href="../uploads/<?php echo $row['file_path']; ?>" target="_blank" class="p-2 bg-slate-100 text-slate-600 rounded-xl hover:bg-slate-200 transition" title="Download File">
+                                            <a href="../uploads/<?php echo htmlspecialchars(basename($row['file_path'])); ?>" target="_blank" class="p-2 bg-slate-100 text-slate-600 rounded-xl hover:bg-slate-200 transition" title="Download File">
                                                 <i data-lucide="download" class="w-4 h-4"></i>
                                             </a>
 
